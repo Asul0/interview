@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Русский Экспресс — AI-координатор</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Geologica:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<div class="header">
+  <img class="logo-img" src="/images/logo.png" alt="Русский Экспресс"
+    onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex'">
+  <div class="logo-fallback" id="logoFallback" style="display:none">
+    <div class="lf-circle">РЭ</div>
+  </div>
+  <div>
+    <div class="header-title">Русский Экспресс</div>
+    <div class="header-sub">AI-координатор · Промпты и скрипты</div>
+  </div>
+  <div class="header-right">
+    <div class="key-status bad" id="keyStatus">⚙ Проверка...</div>
+  </div>
+</div>
+
+<div class="steps-bar">
+  <div class="step-item active" id="s1"><div class="step-num">1</div><div class="step-label">Заявка</div></div>
+  <div class="step-line"></div>
+  <div class="step-item" id="s2"><div class="step-num">2</div><div class="step-label">Диалог</div></div>
+  <div class="step-line"></div>
+  <div class="step-item" id="s3"><div class="step-num">3</div><div class="step-label">Бриф</div></div>
+</div>
+
+<div class="layout">
+<div class="main-col">
+
+<!-- FORM -->
+<div id="formPage">
+
+<div class="section-card">
+  <div class="section-head"><div class="sec-num">1</div><div class="sec-title">Контекст</div></div>
+  <div class="section-body">
+    <div class="row2">
+      <div class="field"><label>Подразделение<span class="req">*</span></label><input type="text" id="f_dept" placeholder="Юридический отдел"></div>
+      <div class="field"><label>Контактное лицо<span class="req">*</span></label><input type="text" id="f_name" placeholder="Иванова А.П., юрист"></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-card">
+  <div class="section-head"><div class="sec-num">2</div><div class="sec-title">Как устроен процесс сейчас</div></div>
+  <div class="section-body">
+    <div class="field">
+      <label>Опишите шаг за шагом — максимально подробно<span class="req">*</span></label>
+      <textarea id="f_process" placeholder="Что именно делается, в каком порядке, кто участвует..."></textarea>
+      <div class="example-box">
+        <div class="example-label">Пример — юридический отдел</div>
+        <div class="example-text">Юрист получает запрос по правовому вопросу. Открывает браузер, ищет в КонсультантПлюс, Гарант, Google. Просматривает 10–15 страниц, копирует куски в Word, вручную оформляет ответ со ссылками. Тратит 2–3 часа на один запрос.</div>
+      </div>
+      <div class="example-box" style="margin-top:6px">
+        <div class="example-label">Пример — работа с файлами</div>
+        <div class="example-text">Каждый месяц приходит Excel с ценами на отели (1200 строк). Нужно сравнить с прошлым месяцем и найти те отели, которые есть в обоих файлах, но цена изменилась. Делается вручную — 3–4 часа.</div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field"><label>Инструменты сейчас<span class="req">*</span></label><input type="text" id="f_tools" placeholder="Excel, Word, браузер..."></div>
+      <div class="field"><label>Как часто<span class="req">*</span></label><input type="text" id="f_freq" placeholder="Ежедневно / раз в месяц"></div>
+      <div class="field"><label>Участников</label><input type="text" id="f_people" placeholder="3 юриста"></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-card">
+  <div class="section-head"><div class="sec-num">3</div><div class="sec-title">В чём боль</div></div>
+  <div class="section-body">
+    <div class="field">
+      <label>Что тормозит, раздражает или приводит к ошибкам?<span class="req">*</span></label>
+      <textarea id="f_pain" placeholder="Конкретные проблемы..." style="min-height:75px"></textarea>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Время на одну итерацию<span class="req">*</span></label><input type="text" id="f_time" placeholder="2–3 часа"></div>
+      <div class="field"><label>Были ошибки / инциденты?</label><input type="text" id="f_errors" placeholder="Пропускаем важные источники"></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-card">
+  <div class="section-head"><div class="sec-num">4</div><div class="sec-title">Желаемый результат</div></div>
+  <div class="section-body">
+    <div class="field">
+      <label>Как выглядит «хорошо»? Критерии успеха?<span class="req">*</span></label>
+      <textarea id="f_goal" placeholder="Конкретный результат с критериями..." style="min-height:75px"></textarea>
+      <div class="example-box">
+        <div class="example-label">Примеры</div>
+        <div class="example-text">«Вставляю вопрос в шаблон — получаю ответ с реальными ссылками за 2 мин вместо 2 часов»<br>«Скрипт сравнивает два Excel и выдаёт только изменившиеся позиции — без ручной работы»</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-card">
+  <div class="section-head"><div class="sec-num">5</div><div class="sec-title">Формат данных и ограничения</div><div class="sec-badge">важно для скриптов</div></div>
+  <div class="section-body">
+    <div class="field">
+      <label>Какие файлы? Откуда берутся?</label>
+      <textarea id="f_files" placeholder="Excel из 1С, PDF-выгрузка из CRM, CSV из отчётности..." style="min-height:65px"></textarea>
+      <div class="example-box">
+        <div class="example-label">Подсказка</div>
+        <div class="example-text">Если данные в закрытых системах — укажите, можно ли выгрузить файл (Excel, CSV, PDF). Прямого доступа к системам не нужно.</div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Уже пробовали решить?</label><input type="text" id="f_tried" placeholder="ChatGPT вручную, макросы Excel..."></div>
+      <div class="field"><label>Конфиденциальные данные?</label><input type="text" id="f_conf" placeholder="Паспорта, коммерческая тайна..."></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-card">
+  <div class="section-head"><div class="sec-num">6</div><div class="sec-title">Примеры и материалы</div><div class="sec-badge">помогает исполнителю</div></div>
+  <div class="section-body">
+    <div class="field">
+      <label>Прикрепите файлы — выгрузки, скриншоты, шаблоны</label>
+      <div class="upload-area" id="uploadArea"
+        onclick="document.getElementById('fileInput').click()"
+        ondragover="event.preventDefault();this.classList.add('drag')"
+        ondragleave="this.classList.remove('drag')"
+        ondrop="event.preventDefault();this.classList.remove('drag');handleFiles(event.dataTransfer.files)">
+        <input type="file" id="fileInput" multiple
+          accept=".xlsx,.xls,.csv,.pdf,.png,.jpg,.jpeg,.txt,.doc,.docx"
+          onchange="handleFiles(this.files)">
+        <div class="upload-hint">Нажмите или перетащите файлы сюда<br><span>xlsx, csv, pdf, png, jpg и др.</span></div>
+      </div>
+      <div class="file-list" id="fileList"></div>
+      <div class="example-box" style="margin-top:8px">
+        <div class="example-label">Что приложить</div>
+        <div class="example-text">Выгрузка из Библио-Глобус, скриншот из Мегатур/Санмар, пример рабочего Excel-файла, шаблон сообщения для клиента — всё что поможет исполнителю понять формат данных.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="submit-wrap">
+  <button class="btn-submit" id="btnSubmit" onclick="submitForm()">Отправить заявку AI-координатору →</button>
+  <div class="notice">AI проанализирует заявку и задаст уточняющие вопросы</div>
+</div>
+</div><!-- /formPage -->
+
+<!-- CHAT -->
+<div class="chat-page" id="chatPage">
+  <div class="chat-wrap">
+    <div class="chat-header">
+      <div class="ai-avatar">🤖</div>
+      <div><div class="ai-name">AI-координатор</div><div class="ai-status-txt" id="chatStatus">Анализирует заявку...</div></div>
+    </div>
+    <div class="messages" id="messages">
+      <div class="typing" id="typing"><span></span><span></span><span></span></div>
+    </div>
+    <div class="chat-input-wrap">
+      <textarea id="userInput" placeholder="Ваш ответ... (Enter — отправить, Shift+Enter — перенос строки)" rows="1"
+        onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="btn-send" id="btnSend" onclick="sendMessage()">
+        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- BRIEF -->
+<div class="brief-page" id="briefPage">
+  <div class="brief-card">
+    <div class="brief-header"><h2>Итоговый бриф</h2><p>Сформирован AI-координатором · Русский Экспресс</p></div>
+    <div class="brief-body" id="briefBody"></div>
+    <textarea class="brief-edit" id="briefEdit"></textarea>
+
+    <div class="brief-files" id="briefFiles">
+      <div class="brief-files-lbl">Прикреплённые файлы</div>
+      <div id="briefFileLinks"></div>
+    </div>
+
+    <div class="brief-confirm" id="briefConfirm">
+      <div class="brief-confirm-ico">🤖</div>
+      <div class="brief-confirm-txt">Проверьте бриф — всё ли верно отражено? После подтверждения он будет направлен исполнителю. Если что-то неточно — нажмите «Редактировать».</div>
+    </div>
+
+    <div class="brief-actions" id="briefActions1">
+      <button class="btn-primary" id="btnConfirm" onclick="confirmBrief()">✓ Всё верно, направить</button>
+      <button class="btn-new" onclick="startEdit()">✏ Редактировать</button>
+    </div>
+
+    <div class="brief-actions" id="briefActions2" style="display:none">
+      <button class="btn-primary" onclick="saveAndSend()">Сохранить и направить</button>
+      <button class="btn-new" onclick="cancelEdit()">Отмена</button>
+    </div>
+
+    <div class="brief-sent" id="briefSent" style="display:none">
+      <div class="brief-sent-title" id="briefSentTitle">✓ Бриф направлен исполнителю</div>
+      <div class="brief-versions" id="briefVersions"></div>
+      <div style="margin-top:14px">
+        <button class="btn-new" onclick="newForm()">Новая заявка</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main-col -->
+</div><!-- /layout -->
+
+<script src="/js/prompt.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

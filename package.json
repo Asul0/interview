@@ -1,0 +1,17 @@
+{
+  "name": "rusexpress-ai-intake",
+  "version": "1.0.0",
+  "description": "AI-координатор заявок — Русский Экспресс",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "form-data": "^4.0.5",
+    "multer": "^2.1.1",
+    "node-fetch": "^2.7.0"
+  }
+}
